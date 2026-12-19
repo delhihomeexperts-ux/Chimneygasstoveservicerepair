@@ -56,3 +56,15 @@ if (heroBackgroundVideo && videoSoundToggle) {
     videoSoundToggle.setAttribute("aria-pressed", String(soundIsOn));
   });
 }
+
+// Remove any service worker/cache left by the old installable-app version.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.getRegistrations()
+      .then((registrations) => Promise.all(registrations.map((registration) => registration.unregister())))
+      .catch(() => {});
+    if ("caches" in window) {
+      caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key)))).catch(() => {});
+    }
+  });
+}
