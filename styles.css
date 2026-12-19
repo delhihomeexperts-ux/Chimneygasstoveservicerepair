@@ -123,3 +123,9 @@
 @keyframes floatingPhoneRing{0%,100%{transform:rotate(0) scale(1)}8%,24%,40%{transform:rotate(-13deg) scale(1.06)}16%,32%,48%{transform:rotate(13deg) scale(1.06)}58%{transform:rotate(0) scale(1)}}
 @media(max-width:650px){.floating-call{width:68px;height:68px;font-size:36px;right:15px;bottom:15px}}
 @media(prefers-reduced-motion:reduce){.floating-call{animation:none}}
+
+
+/* Keep the video sound control visible at the top of every screen */
+.video-sound-toggle{position:fixed!important;top:14px!important;right:16px!important;bottom:auto!important;z-index:10000!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 16px!important;border:1px solid rgba(255,255,255,.82)!important;border-radius:999px!important;background:rgba(5,24,40,.94)!important;color:#fff!important;font-size:13px!important;font-weight:800!important;box-shadow:0 5px 20px rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+.video-sound-toggle:focus-visible{outline:3px solid #ffb34d;outline-offset:3px}
+@media(max-width:650px){.video-sound-toggle{top:10px!important;right:10px!important;min-height:40px;padding:9px 13px!important;font-size:12px!important}}
