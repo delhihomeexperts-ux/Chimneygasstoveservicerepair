@@ -19,12 +19,10 @@ if (menuToggle && mainNav) {
   });
 }
 
-const bookingForm = document.getElementById("bookingForm");
-if (bookingForm) {
+document.querySelectorAll("#bookingForm, #heroBookingForm").forEach((bookingForm) => {
   bookingForm.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!bookingForm.reportValidity()) return;
-
     const formData = new FormData(bookingForm);
     const message = [
       "Hello, I want to request a kitchen appliance service.",
@@ -34,11 +32,10 @@ if (bookingForm) {
       "Service: " + formData.get("service"),
       "Area: " + formData.get("area")
     ].join("\n");
-
     const whatsappUrl = "https://wa.me/918920372905?text=" + encodeURIComponent(message);
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
-}
+});
 
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
