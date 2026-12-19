@@ -1,4 +1,4 @@
-# Kitchen Care — Chimney, Hob & Gas Stove Service
+# Kitchen Solution Appliances — Chimney, Hob & Gas Stove Service
 
 A lightweight, responsive static website for kitchen chimney cleaning and repair, hob service, and gas stove service enquiries in Delhi, Noida and Ghaziabad.
 
@@ -15,7 +15,7 @@ A lightweight, responsive static website for kitchen chimney cleaning and repair
 4. Deploy.
 
 ## Before publishing
-- Confirm the displayed phone and WhatsApp number.
+- Confirm the displayed phone, WhatsApp number, email and business address.
 - Replace the placeholder sitemap URL in `robots.txt` after choosing the final domain.
 - Add a real sitemap.xml once the final domain is confirmed.
 
