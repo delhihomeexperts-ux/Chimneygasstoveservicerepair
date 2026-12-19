@@ -38,3 +38,8 @@
 .hero h1{color:#fff}
 .hero-text,.hero-note{color:#f1f5f7}
 @media(max-width:650px){.hero-video-overlay{background:linear-gradient(90deg,rgba(7,25,42,.52),rgba(8,31,50,.36))}}
+
+
+/* Small-caps styling for the business title in header and footer */
+.brand{font-variant:small-caps;letter-spacing:1.1px;text-transform:none}
+.brand>span:last-child{font-variant:small-caps;letter-spacing:1.1px}
