@@ -20,12 +20,6 @@
         <span class="brand-mark">KS</span>
         <span>Kitchen Solution Appliances <small>CHIMNEY · HOB · GAS STOVE</small></span>
       </a>
-  <aside class="install-popup" id="installPopup" aria-label="Install app" hidden>
-    <div class="install-popup-icon">KS</div>
-    <div class="install-popup-copy"><strong>Kitchen Solution Appliances</strong><span>Install our app for quick service booking</span></div>
-    <button type="button" id="installAppButton">Install App</button>
-    <button type="button" class="install-close" id="closeInstallPopup" aria-label="Close install message">×</button>
-  </aside>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="main-nav" id="mainNav">
         <a href="#services">Services</a>
@@ -67,6 +61,20 @@
           <div class="floating-tag tag-one">✓ Home service</div>
           <div class="floating-tag tag-two">Chimney &amp; Hob Care</div>
         </div>
+      </div>
+    </section>
+
+    <section class="quick-booking-section" id="quick-booking">
+      <div class="container quick-booking-wrap">
+        <div class="quick-booking-heading"><p class="eyebrow">BOOK A SERVICE</p><h2>Book your kitchen service <em>at home.</em></h2><p>Fill in your details and continue on WhatsApp.</p></div>
+        <form class="booking-form quick-booking-form" id="heroBookingForm">
+          <h3>Book Now Service</h3>
+          <label for="heroCustomerName">Your name</label><input id="heroCustomerName" name="name" type="text" placeholder="Enter your name" required>
+          <label for="heroCustomerPhone">Mobile number</label><input id="heroCustomerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9+ -]{10,15}" placeholder="Enter mobile number" required>
+          <label for="heroServiceType">Service required</label><select id="heroServiceType" name="service" required><option value="">Select a service</option><option>Chimney cleaning</option><option>Chimney repair</option><option>Hob service</option><option>Gas stove service</option><option>Other kitchen appliance issue</option></select>
+          <label for="heroCustomerArea">Your area</label><input id="heroCustomerArea" name="area" type="text" placeholder="Delhi / Noida / Ghaziabad locality" required>
+          <button class="button button-primary form-submit" type="submit">Send booking on WhatsApp <span>↗</span></button>
+        </form>
       </div>
     </section>
 
@@ -205,10 +213,8 @@
   </footer>
   <a class="floating-call" href="tel:+918920372905" aria-label="Call for service">☎</a>
   <aside class="install-popup" id="installPopup" aria-label="Install app" hidden>
-    <div class="install-popup-icon">KS</div>
-    <div class="install-popup-copy"><strong>Install our app</strong><span>Quick access to kitchen services</span></div>
     <button type="button" id="installAppButton">Install</button>
-    <button type="button" class="install-close" id="closeInstallPopup" aria-label="Close install message">×</button>
+    <button type="button" class="install-close" id="closeInstallPopup" aria-label="Close">×</button>
   </aside>
 </body>
 </html>
