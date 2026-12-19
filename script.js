@@ -78,7 +78,7 @@ if (installAppButton) {
       return;
     }
     const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-    window.alert(isIOS ? "To install: tap the Share button, then choose Add to Home Screen." : "If your browser offers Install app or Add to Home Screen in its menu, choose that option to install this website.");
+    window.alert(isIOS ? "Safari mein Share button tap karein, phir Add to Home Screen chunein." : "Is browser mein abhi direct install prompt available nahi hai. Browser menu (⋮) kholkar Install app ya Add to Home Screen chunein.");
   });
 }
 
@@ -92,5 +92,22 @@ if (closeInstallPopup) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch((error) => console.warn("App offline support could not be enabled:", error));
+  });
+}
+
+
+// Let visitors enable the MP4 video's original sound with one tap.
+// Browsers block autoplay with sound, so the video starts muted.
+const heroBackgroundVideo = document.getElementById("heroBackgroundVideo");
+const videoSoundToggle = document.getElementById("videoSoundToggle");
+if (heroBackgroundVideo && videoSoundToggle) {
+  videoSoundToggle.addEventListener("click", async () => {
+    heroBackgroundVideo.muted = !heroBackgroundVideo.muted;
+    if (!heroBackgroundVideo.muted) {
+      try { await heroBackgroundVideo.play(); } catch (error) { heroBackgroundVideo.muted = true; }
+    }
+    const soundIsOn = !heroBackgroundVideo.muted;
+    videoSoundToggle.textContent = soundIsOn ? "🔊 Sound off" : "🔇 Sound on";
+    videoSoundToggle.setAttribute("aria-pressed", String(soundIsOn));
   });
 }
