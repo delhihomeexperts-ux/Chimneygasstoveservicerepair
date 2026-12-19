@@ -19,67 +19,51 @@ if (menuToggle && mainNav) {
   });
 }
 
-document.querySelectorAll("#bookingForm, #heroBookingForm").forEach((bookingForm) => {
-  bookingForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!bookingForm.reportValidity()) return;
-    const formData = new FormData(bookingForm);
-    const message = [
-      "Hello, I want to request a kitchen appliance service.",
-      "",
-      "Name: " + formData.get("name"),
-      "Mobile: " + formData.get("phone"),
-      "Service: " + formData.get("service"),
-      "Area: " + formData.get("area")
-    ].join("\n");
-    const whatsappUrl = "https://wa.me/918920372905?text=" + encodeURIComponent(message);
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-  });
-});
-
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
 
-// Try to start the hero video with sound. Browsers may block audible autoplay;
-// if blocked, continue muted and let the visitor enable sound with the visible button.
+// Start the background video reliably. Modern browsers block audible autoplay;
+// the visitor can enable sound with the always-visible control after interacting.
 const heroBackgroundVideo = document.getElementById("heroBackgroundVideo");
 const videoSoundToggle = document.getElementById("videoSoundToggle");
 
 if (heroBackgroundVideo && videoSoundToggle) {
-  const showSoundState = (soundIsOn) => {
-    videoSoundToggle.textContent = soundIsOn ? "🔊 Sound off" : "🔇 Sound on";
+  const updateSoundControl = () => {
+    const soundIsOn = !heroBackgroundVideo.muted;
+    videoSoundToggle.textContent = soundIsOn ? "🔊 Sound off" : "🔊 Sound on";
     videoSoundToggle.setAttribute("aria-pressed", String(soundIsOn));
+    videoSoundToggle.setAttribute("aria-label", soundIsOn ? "Turn video sound off" : "Turn video sound on");
   };
 
+  // Attempt audible autoplay once; if the browser blocks it, keep the video playing muted.
   const startHeroVideo = async () => {
     heroBackgroundVideo.muted = false;
     try {
       await heroBackgroundVideo.play();
-      showSoundState(true);
     } catch (error) {
       heroBackgroundVideo.muted = true;
-      try { await heroBackgroundVideo.play(); } catch (playError) {}
-      showSoundState(false);
+      try { await heroBackgroundVideo.play(); } catch (playError) {
+        videoSoundToggle.textContent = "▶ Play video";
+      }
     }
+    updateSoundControl();
   };
 
   videoSoundToggle.addEventListener("click", async () => {
-    if (heroBackgroundVideo.muted) {
-      heroBackgroundVideo.muted = false;
-      try {
-        await heroBackgroundVideo.play();
-        showSoundState(true);
-      } catch (error) {
-        heroBackgroundVideo.muted = true;
-        showSoundState(false);
-      }
-    } else {
-      heroBackgroundVideo.muted = true;
-      showSoundState(false);
+    if (heroBackgroundVideo.paused) {
+      try { await heroBackgroundVideo.play(); } catch (error) {}
     }
+    heroBackgroundVideo.muted = !heroBackgroundVideo.muted;
+    try {
+      if (!heroBackgroundVideo.paused) await heroBackgroundVideo.play();
+    } catch (error) {
+      heroBackgroundVideo.muted = true;
+    }
+    updateSoundControl();
   });
 
+  heroBackgroundVideo.addEventListener("volumechange", updateSoundControl);
   startHeroVideo();
 }
 
