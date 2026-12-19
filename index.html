@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -32,6 +33,8 @@
 
   <main>
     <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline poster="images/kitchen-background.jpg" aria-hidden="true"><source src="videos/kitchen-background.mp4" type="video/mp4"></video>
+      <div class="hero-video-overlay" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> HOME KITCHEN APPLIANCE SERVICE</p>
@@ -169,5 +172,11 @@
     <div class="container footer-bottom"><span>© <span id="year"></span> Kitchen Solution Appliances. All rights reserved.</span><span>Independent home service provider. Not an authorised brand service centre.</span></div>
   </footer>
   <a class="floating-call" href="tel:+918920372905" aria-label="Call for service">☎</a>
+  <aside class="install-popup" id="installPopup" aria-label="Install app" hidden>
+    <div class="install-popup-icon">KS</div>
+    <div class="install-popup-copy"><strong>Install our app</strong><span>Quick access to kitchen services</span></div>
+    <button type="button" id="installAppButton">Install</button>
+    <button type="button" class="install-close" id="closeInstallPopup" aria-label="Close install message">×</button>
+  </aside>
 </body>
 </html>
