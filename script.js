@@ -35,7 +35,7 @@ if (bookingForm) {
       "Area: " + formData.get("area")
     ].join("\n");
 
-    const whatsappUrl = "https://wa.me/918796284796?text=" + encodeURIComponent(message);
+    const whatsappUrl = "https://wa.me/918920372905?text=" + encodeURIComponent(message);
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
 }
