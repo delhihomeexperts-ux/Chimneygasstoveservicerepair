@@ -42,3 +42,55 @@ if (bookingForm) {
 
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
+
+// Progressive Web App install prompt (the visitor must approve installation).
+let deferredInstallPrompt = null;
+const installPopup = document.getElementById("installPopup");
+const installAppButton = document.getElementById("installAppButton");
+const closeInstallPopup = document.getElementById("closeInstallPopup");
+let installPopupDismissed = false;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installAppButton) installAppButton.textContent = "Install";
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (installPopup) installPopup.hidden = true;
+});
+
+if (installPopup) {
+  window.setTimeout(() => {
+    const alreadyInstalled = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (!alreadyInstalled && !installPopupDismissed) installPopup.hidden = false;
+  }, 3000);
+}
+
+if (installAppButton) {
+  installAppButton.addEventListener("click", async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (installPopup) installPopup.hidden = true;
+      return;
+    }
+    const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    window.alert(isIOS ? "To install: tap the Share button, then choose Add to Home Screen." : "If your browser offers Install app or Add to Home Screen in its menu, choose that option to install this website.");
+  });
+}
+
+if (closeInstallPopup) {
+  closeInstallPopup.addEventListener("click", () => {
+    installPopupDismissed = true;
+    installPopup.hidden = true;
+  });
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((error) => console.warn("App offline support could not be enabled:", error));
+  });
+}
