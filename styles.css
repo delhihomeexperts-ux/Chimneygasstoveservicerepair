@@ -27,3 +27,14 @@
 .install-popup .install-close{border:0;background:transparent;color:#82909a;font-size:20px;line-height:1;padding:2px;cursor:pointer}
 @keyframes installFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:650px){.install-popup{top:76px;left:12px;width:calc(100% - 24px)}.video-sound-toggle{right:18px;bottom:12px}}
+
+
+/* Make the uploaded hero video clearly visible behind the headline */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#102b46}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:1;display:block}
+.hero-video-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,25,42,.48) 0%,rgba(8,31,50,.34) 58%,rgba(8,31,50,.22) 100%);pointer-events:none}
+.hero-grid{position:relative;z-index:2}
+.video-sound-toggle{z-index:3}
+.hero h1{color:#fff}
+.hero-text,.hero-note{color:#f1f5f7}
+@media(max-width:650px){.hero-video-overlay{background:linear-gradient(90deg,rgba(7,25,42,.52),rgba(8,31,50,.36))}}
