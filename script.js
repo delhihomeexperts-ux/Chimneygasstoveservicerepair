@@ -41,20 +41,46 @@ const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
 
-// Let visitors enable the MP4 video's original sound with one tap.
-// Browsers block autoplay with sound, so the video starts muted.
+// Try to start the hero video with sound. Browsers may block audible autoplay;
+// if blocked, continue muted and let the visitor enable sound with the visible button.
 const heroBackgroundVideo = document.getElementById("heroBackgroundVideo");
 const videoSoundToggle = document.getElementById("videoSoundToggle");
+
 if (heroBackgroundVideo && videoSoundToggle) {
-  videoSoundToggle.addEventListener("click", async () => {
-    heroBackgroundVideo.muted = !heroBackgroundVideo.muted;
-    if (!heroBackgroundVideo.muted) {
-      try { await heroBackgroundVideo.play(); } catch (error) { heroBackgroundVideo.muted = true; }
-    }
-    const soundIsOn = !heroBackgroundVideo.muted;
+  const showSoundState = (soundIsOn) => {
     videoSoundToggle.textContent = soundIsOn ? "🔊 Sound off" : "🔇 Sound on";
     videoSoundToggle.setAttribute("aria-pressed", String(soundIsOn));
+  };
+
+  const startHeroVideo = async () => {
+    heroBackgroundVideo.muted = false;
+    try {
+      await heroBackgroundVideo.play();
+      showSoundState(true);
+    } catch (error) {
+      heroBackgroundVideo.muted = true;
+      try { await heroBackgroundVideo.play(); } catch (playError) {}
+      showSoundState(false);
+    }
+  };
+
+  videoSoundToggle.addEventListener("click", async () => {
+    if (heroBackgroundVideo.muted) {
+      heroBackgroundVideo.muted = false;
+      try {
+        await heroBackgroundVideo.play();
+        showSoundState(true);
+      } catch (error) {
+        heroBackgroundVideo.muted = true;
+        showSoundState(false);
+      }
+    } else {
+      heroBackgroundVideo.muted = true;
+      showSoundState(false);
+    }
   });
+
+  startHeroVideo();
 }
 
 // Remove any service worker/cache left by the old installable-app version.
