@@ -173,3 +173,26 @@
 .legal-footer p{font-size:12px;line-height:1.7}
 .legal-footer>div>small{font-size:10px;color:#91a3af}
 @media(max-width:650px){.legal-main{padding:34px 0 48px}.legal-header-inner{min-height:72px}.legal-home-link{font-size:11px;padding:9px 12px}.contact-info-grid{grid-template-columns:1fr}.contact-info-card{padding:18px}.legal-content h2{font-size:17px}}
+
+
+/* Crisp iPhone-style white typography throughout the footer */
+.site-footer,
+.site-footer p,
+.site-footer span,
+.site-footer small,
+.site-footer a,
+.site-footer h3,
+.site-footer .footer-bottom,
+.site-footer .footer-brand,
+.site-footer .footer-brand small,
+.site-footer .footer-independent,
+.site-footer .footer-contact-column>span,
+.site-footer .footer-link-column a,
+.site-footer .footer-contact-column>a{
+  color:#fff!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.site-footer .footer-independent{border-color:rgba(255,255,255,.42)}
+.site-footer .footer-link-column a:hover,
+.site-footer .footer-contact-column>a:hover{color:#ffd2bd!important}
