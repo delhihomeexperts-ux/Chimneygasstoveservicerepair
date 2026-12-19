@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Kitchen Solution Appliances",
+  "short_name": "Kitchen Solution",
+  "description": "Kitchen chimney cleaning, repair, hob and gas stove service in Delhi NCR.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#102b46",
+  "theme_color": "#102b46",
+  "icons": [
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
