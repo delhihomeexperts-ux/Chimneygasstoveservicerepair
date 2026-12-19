@@ -107,3 +107,12 @@
  .hero-photo-card{width:min(100%,390px)}
  .hero-chimney-photo{height:clamp(210px,62vw,270px)}
 }
+
+
+/* Refined animated phone icon for the main Call for Service action */
+.call-service-button{gap:11px;position:relative;overflow:visible}
+.call-service-icon{width:30px;height:30px;display:inline-grid;place-items:center;border-radius:50%;font-size:16px;line-height:1;color:#fff;background:rgba(255,255,255,.16);animation:callIconNudge 1.8s ease-in-out infinite;transform-origin:50% 50%}
+.call-service-button:before{content:"";position:absolute;inset:-5px;border:1px solid rgba(255,255,255,.42);border-radius:11px;pointer-events:none;animation:callButtonPulse 2.4s ease-out infinite}
+@keyframes callIconNudge{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(-13deg)}80%{transform:rotate(13deg)}84%{transform:rotate(-9deg)}88%{transform:rotate(7deg)}92%{transform:rotate(0)}}
+@keyframes callButtonPulse{0%{opacity:.65;transform:scale(.98)}75%,100%{opacity:0;transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.call-service-icon,.call-service-button:before{animation:none}}
