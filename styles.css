@@ -231,3 +231,27 @@ p,li,label,small,span,a{ text-rendering:optimizeLegibility }
 .contact-info-icon{background:#111;color:#fff}
 .legal-content a:not(.button){color:#111}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+
+/* Restore the original DM Sans typography site-wide; keep the iPhone-style treatment only on the main hero title. */
+html, body, button, input, select, textarea {
+  font-family: "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: auto;
+}
+h1, h2, h3, h4, strong, b { letter-spacing: normal; }
+.hero-title-main, .hero-title-accent, .hero-title-kicker {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.hero-title-main { letter-spacing: -2.8px; }
+.hero-title-accent { letter-spacing: -2.6px; }
+.hero-title-kicker { letter-spacing: 3px; }
+@media(max-width:650px) {
+  .hero-title-main { letter-spacing: -1.9px; }
+  .hero-title-accent { letter-spacing: -1.8px; }
+  .hero-title-kicker { letter-spacing: 2.2px; }
+}
+/* The contact section now contains contact details only, not a second booking form. */
+.contact-grid { grid-template-columns: 1fr; }
