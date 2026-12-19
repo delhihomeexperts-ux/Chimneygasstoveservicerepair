@@ -196,3 +196,38 @@
 .site-footer .footer-independent{border-color:rgba(255,255,255,.42)}
 .site-footer .footer-link-column a:hover,
 .site-footer .footer-contact-column>a:hover{color:#ffd2bd!important}
+
+
+/* iPhone-inspired monochrome typography: crisp SF-style type, black on light surfaces and white on dark surfaces */
+:root{--navy:#080808;--navy2:#202020;--orange:#111111;--ink:#111111;--muted:#555b60;--paper:#f7f7f7;--line:#e5e5e5}
+html,body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{color:#111;background:#fff}
+h1,h2,h3,h4,strong,b{font-weight:700;letter-spacing:-.035em}
+p,li,label,small,span,a{ text-rendering:optimizeLegibility }
+.hero h1,.hero-title-main,.hero-title-accent,.hero-text,.hero-note,.eyebrow,.video-sound-toggle{color:#fff}
+.hero-title-accent,.hero-title-kicker{color:#f2f2f2}
+.hero-title-kicker:before{background:#fff}
+.hero-title-main i{color:#d9d9d9}
+.section-heading h2,.about-copy h2,.areas-inner h2,.contact-copy h2,.quick-booking-heading h2,.showcase-caption h3{color:#080808}
+.section-heading>p:last-child,.areas-inner>div:first-child>p:last-child,.about-copy>p:not(.eyebrow),.service-card p,.showcase-caption p,.quick-booking-heading>p:last-child{color:#555}
+.brand,.main-nav,.main-nav a,.service-card h3,.area-list span,.check-list li,.booking-form h3,.booking-form label{color:#111}
+.brand small,.art-caption small,.hero-art .art-caption small{color:#626262}
+.button-primary,.main-nav .nav-call{background:#080808;color:#fff;border-color:#080808}
+.button-outline{color:#111;border-color:#bdbdbd;background:transparent}
+.hero-actions .button-primary{background:rgba(0,0,0,.18);color:#fff;border-color:#fff}
+.hero-actions .button-primary:hover,.main-nav .nav-call:hover{background:#333;color:#fff}
+.service-card,.showcase-photo,.booking-form,.legal-content{border-color:#e5e5e5}
+.service-card>a,.text-link,.showcase-caption>span,.legal-content .eyebrow,.contact-info-card small{color:#222}
+.service-icon,.caption-icon,.check,.contact-info-icon{filter:grayscale(1)}
+.trust-strip,.contact-section,.site-footer,.legal-header,.legal-footer,.about-panel{background:#080808;color:#fff}
+.trust-items strong,.trust-items span,.contact-copy h2,.contact-copy>p:not(.eyebrow),.contact-phone strong,.contact-phone small,.contact-copy .contact-small,.about-panel,.site-footer,.site-footer *,.legal-header,.legal-header *,.legal-footer,.legal-footer *{color:#fff}
+.footer-independent{border-color:#777;color:#fff}
+.floating-call{background:#111;color:#fff;border-color:#fff}
+.legal-page{background:#f5f5f5;color:#111}
+.legal-content{background:#fff;color:#111}
+.legal-content h1,.legal-content h2,.contact-info-card strong{color:#111}
+.legal-content>p,.legal-content li,.legal-updated,.contact-info-card span:last-child{color:#555}
+.contact-info-card{background:#f7f7f7;border-color:#e5e5e5}
+.contact-info-icon{background:#111;color:#fff}
+.legal-content a:not(.button){color:#111}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
