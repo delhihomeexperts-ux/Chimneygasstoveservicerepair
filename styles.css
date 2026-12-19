@@ -43,3 +43,23 @@
 /* Small-caps styling for the business title in header and footer */
 .brand{font-variant:small-caps;letter-spacing:1.1px;text-transform:none}
 .brand>span:last-child{font-variant:small-caps;letter-spacing:1.1px}
+
+
+/* Transparent backgrounds for the main Call Now and booking CTA buttons */
+.main-nav .nav-call{
+  background:transparent;
+  color:var(--orange);
+  border:1px solid var(--orange);
+  box-shadow:none;
+}
+.hero-actions .button-primary{
+  background:transparent;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:none;
+}
+.main-nav .nav-call:hover,
+.hero-actions .button-primary:hover{
+  background:rgba(255,255,255,.10);
+  transform:translateY(-2px);
+}
