@@ -101,3 +101,32 @@ if ("serviceWorker" in navigator) {
     registrations.forEach((registration) => registration.unregister());
   }).catch(() => {});
 }
+
+
+// Strong cleanup for the legacy install card: remove the whole card, not just its text.
+(function removeInstallCardCompletely() {
+  const cleanInstallCards = () => {
+    if (!document.body) return;
+    for (const node of Array.from(document.body.querySelectorAll("*"))) {
+      const text = (node.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (!text.includes("install our app for quick service booking")) continue;
+      let candidate = node;
+      for (let level = 0; level < 6 && candidate.parentElement && candidate.parentElement !== document.body; level++) {
+        const parent = candidate.parentElement;
+        const parentText = (parent.textContent || "").toLowerCase();
+        const hasInstallAction = Array.from(parent.querySelectorAll("button, a")).some(el => (el.textContent || "").trim().toLowerCase() === "install");
+        const hasCloseAction = Array.from(parent.querySelectorAll("button, a")).some(el => ["×", "x", "close"].includes((el.textContent || "").trim().toLowerCase()) || /close|dismiss/i.test(el.getAttribute("aria-label") || ""));
+        if (parentText.includes("install our app for quick service booking") && (hasInstallAction || hasCloseAction)) {
+          candidate = parent;
+        } else {
+          break;
+        }
+      }
+      if (candidate !== document.body) candidate.remove();
+    }
+  };
+  cleanInstallCards();
+  const observer = new MutationObserver(cleanInstallCards);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", cleanInstallCards);
+})();
