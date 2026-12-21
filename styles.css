@@ -16,7 +16,6 @@
 .hero-video-overlay{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(7,25,42,.91),rgba(8,31,50,.76) 58%,rgba(8,31,50,.55))}
 .hero-grid{position:relative;z-index:1}
 .video-sound-toggle{position:absolute;right:max(22px,calc((100% - 1160px)/2));bottom:20px;z-index:2;border:1px solid #ffffff80;border-radius:30px;background:#071d30a8;color:#fff;padding:9px 13px;font:700 11px "DM Sans",sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
-/* Install popup sits just below the business name and gently bounces */
 .site-header{position:sticky;top:0;z-index:50}
 
 
@@ -25,7 +24,6 @@
 
 
 
-@keyframes installFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:650px){.video-sound-toggle{right:18px;bottom:12px}}
 
 
