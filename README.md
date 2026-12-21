@@ -1,7 +1,7 @@
 # Kitchen Solution Appliances — Chimney, Hob & Gas Stove Service
 
 ## Live Website
-https://chimneygasstoveservicerepairin-dbxxho6wq-delhihomeexperts-9005.vercel.app/
+https://chimneygasstoveservicerepairin-5f177n34y-delhihomeexperts-9005.vercel.app/
 
 A lightweight, responsive static website for kitchen chimney cleaning and repair, hob service, and gas stove service enquiries in Delhi, Noida and Ghaziabad.
 
