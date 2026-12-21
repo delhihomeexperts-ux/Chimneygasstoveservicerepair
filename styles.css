@@ -253,3 +253,9 @@ h1, h2, h3, h4, strong, b { letter-spacing: normal; }
 }
 /* The contact section now contains contact details only, not a second booking form. */
 .contact-grid { grid-template-columns: 1fr; }
+
+
+/* Hero title requested: keep every heading word white. */
+.hero-title-main,
+.hero-title-accent { color: #fff !important; }
+.hero-title-main i { color: #fff !important; }
