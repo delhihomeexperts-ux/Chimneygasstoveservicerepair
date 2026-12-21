@@ -66,3 +66,38 @@ if (heroBackgroundVideo && videoSoundToggle) {
   heroBackgroundVideo.addEventListener("volumechange", updateSoundControl);
   startHeroVideo();
 }
+
+
+// Permanently remove any legacy app-install banner that may be restored by an old
+// cached page or script. This website is a normal website, not an installable app.
+(function removeLegacyInstallBanner() {
+  const removeMatchingBanner = (root) => {
+    if (!root || !root.querySelectorAll) return;
+    const nodes = root.querySelectorAll("body *");
+    for (const node of nodes) {
+      if (node.children.length > 5) continue;
+      const text = (node.innerText || node.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+      if (text.includes("install our app for quick service booking")) {
+        const banner = node.closest("[class*='install'], [id*='install'], [class*='app-prompt'], [class*='app-banner']") || node.parentElement;
+        if (banner && banner !== document.body) banner.remove();
+      }
+    }
+  };
+
+  const clean = () => removeMatchingBanner(document);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", clean, { once: true });
+  } else {
+    clean();
+  }
+  const observer = new MutationObserver(() => clean());
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  window.setTimeout(() => observer.disconnect(), 15000);
+})();
+
+// Remove any obsolete service worker or cached app shell left by the former install flow.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.getRegistrations().then((registrations) => {
+    registrations.forEach((registration) => registration.unregister());
+  }).catch(() => {});
+}
